@@ -51,22 +51,55 @@ body::before{
 }
 .thuong-hieu::before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--lua);box-shadow:0 0 0 4px rgba(255,122,26,.18),0 0 14px rgba(255,122,26,.85)}
 main.khung{padding-bottom:56px}
+.toan-canh{margin:6px 0 26px;border:1px solid rgba(238,205,184,.95);border-radius:26px;background:rgba(255,255,255,.88);box-shadow:var(--bong);overflow:hidden}
+.tc-dau{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:18px 22px 14px;border-bottom:1px solid var(--vien);background:linear-gradient(135deg,rgba(255,122,26,.10),rgba(255,255,255,.4))}
+.tc-dau h2{margin:0;color:var(--nau);font-size:1.28rem;letter-spacing:-.015em}
+.tc-dau p{margin:0;color:var(--chu-nhat);font-size:.9rem;font-weight:700;text-align:right}
+.tc-danh-sach{list-style:none;margin:0;padding:0}
+.tc-hang{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:13px 22px;color:inherit;text-decoration:none;border-bottom:1px solid #F6E3D3;transition:background .16s ease}
+.tc-hang:last-child{border-bottom:0}
+.tc-hang:hover{background:#FFF6EC}
+.tc-hang:focus-visible{outline:3px solid rgba(255,122,26,.55);outline-offset:-3px}
+.tc-so{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;color:#fff;font-weight:850;background:linear-gradient(145deg,#FF8A2A,#D9480F 58%,#8A1D09);box-shadow:0 7px 14px rgba(217,72,15,.20)}
+.tc-ten{min-width:0}
+.tc-ten strong{display:block;color:var(--nau);font-size:1.02rem;line-height:1.3}
+.tc-ten span{display:block;margin-top:2px;color:var(--chu-nhat);font-size:.88rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-dem,.trang-thai{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:5px 11px;border-radius:999px;font-size:.84rem;font-weight:800;white-space:nowrap}
+.tc-dem{border:1px solid rgba(217,72,15,.18);background:#FFF3E6;color:#8A3A1C}
+.trang-thai.san-sang{background:#E8F5EE;color:#17663A}
+.trang-thai.sap-co{background:#F3ECE7;color:#8A6A5D}
+.danh-sach{border:1px solid rgba(238,205,184,.95);border-radius:26px;background:rgba(255,255,255,.72);box-shadow:var(--bong);overflow:hidden}
 .tim{margin:8px 0 18px}
 .tim input{width:100%;font:inherit;padding:14px 18px;border:1px solid var(--vien);border-radius:16px;background:rgba(255,255,255,.92);color:var(--chu);box-shadow:0 8px 24px rgba(122,45,18,.06);outline:none}
 .tim input:focus{border-color:rgba(255,122,26,.65);box-shadow:0 0 0 4px rgba(255,122,26,.14)}
 .nhom{margin:28px 0 12px;color:var(--do-sam);font-size:1.08rem;letter-spacing:.01em}
-.hop{margin:26px 0;padding:22px;border:1px solid rgba(238,205,184,.9);border-radius:28px;background:rgba(255,255,255,.55);box-shadow:0 12px 34px rgba(122,45,18,.06)}
-.hop-dau{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.hop{margin:0;padding:20px 22px;border-bottom:1px solid #F0DCCB;background:rgba(255,255,255,.55);scroll-margin-top:18px}
+.hop:last-child{border-bottom:0}
+.hop-dau{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:14px;margin-bottom:4px}
+.hop-meta{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px}
 .hop-so{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:13px;color:#fff;font-weight:850;background:linear-gradient(145deg,#FF8A2A,#D9480F 58%,#8A1D09);box-shadow:0 8px 16px rgba(217,72,15,.22)}
 .hop-dau h2{margin:0;color:var(--nau);font-size:clamp(1.25rem,2.6vw,1.6rem);line-height:1.2;letter-spacing:-.015em}
 .hop-dau p{margin:3px 0 0;color:var(--chu-nhat);font-size:.94rem;font-weight:600}
 .hop .bai{margin:12px 0 0}
-.sap{margin:14px 0 2px;padding:18px;border:1px dashed #E7B894;border-radius:18px;background:rgba(255,248,240,.8);color:#9A6A55;text-align:center;font-weight:700;letter-spacing:.02em}
-@media(max-width:680px){.hop{padding:16px 14px;border-radius:22px}.hop-so{width:36px;height:36px}}
+.sap{margin:12px 0 2px 58px;padding:12px 16px;border:1px dashed #E7B894;border-radius:14px;background:rgba(255,248,240,.8);color:#9A6A55;font-weight:700;letter-spacing:.02em}
+@media(max-width:680px){
+  .toan-canh,.danh-sach{border-radius:20px}
+  .tc-dau{display:block;padding:16px}
+  .tc-dau p{margin-top:3px;text-align:left}
+  .tc-hang{grid-template-columns:38px minmax(0,1fr) auto;gap:11px;padding:12px 14px}
+  .tc-so{width:34px;height:34px}
+  .tc-ten span{white-space:normal}
+  .tc-dem{display:none}
+  .hop{padding:17px 14px}
+  .hop-dau{grid-template-columns:38px minmax(0,1fr);gap:11px}
+  .hop-so{width:36px;height:36px}
+  .hop-meta{grid-column:2;justify-content:flex-start}
+  .sap{margin-left:49px}
+}
 
 .bai{
   position:relative;display:grid;grid-template-columns:58px minmax(150px,1fr) auto;align-items:center;gap:18px;
-  margin:14px 0;padding:20px 22px;border:1px solid rgba(238,205,184,.9);border-radius:24px;
+  margin:12px 0 0 58px;padding:17px 19px;border:1px solid rgba(238,205,184,.9);border-radius:24px;
   background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(255,251,246,.94));
   box-shadow:var(--bong);overflow:hidden;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
 }
@@ -101,7 +134,7 @@ main.khung{padding-bottom:56px}
 @media(max-width:680px){
   .khung{padding:0 14px}.dau{padding:28px 0 24px}.dau .khung{display:block}
   .dau .tieu{padding-top:0}.tom-tat{margin-top:16px}
-  .bai{grid-template-columns:46px 1fr;gap:14px;padding:17px 16px 17px 19px;border-radius:20px}
+  .bai{grid-template-columns:46px 1fr;gap:14px;margin-left:0;padding:16px 15px 16px 18px;border-radius:18px}
   .so{width:44px;height:44px;border-radius:14px}.nut{grid-template-columns:1fr 1fr;gap:8px}.n{min-height:48px}
   body::before{display:none}
 }
@@ -124,22 +157,31 @@ main.khung{padding-bottom:56px}
 </div></header>
 <main class="khung">
 <div class="tim" hidden><input type="search" placeholder="Tìm đề theo tên…" aria-label="Tìm đề"></div>
-<section class="hop" aria-label="Đề luyện tập theo bài học"><div class="hop-dau"><span class="hop-so">1</span><div><h2>Đề luyện tập theo bài học</h2><p>Củng cố kiến thức ngay sau mỗi bài học.</p></div></div>
+<nav class="toan-canh" aria-label="Mục lục nhanh toàn cảnh"><div class="tc-dau"><h2>Mục lục toàn cảnh</h2><p>5 mục · 2 đề đang mở</p></div><ol class="tc-danh-sach">
+<li><a class="tc-hang" href="#hop-1"><span class="tc-so">1</span><span class="tc-ten"><strong>Đề luyện tập theo bài học</strong><span>Củng cố kiến thức ngay sau mỗi bài học.</span></span><span class="tc-dem">0 đề</span><span class="trang-thai sap-co">Sắp cập nhật</span></a></li>
+<li><a class="tc-hang" href="#hop-2"><span class="tc-so">2</span><span class="tc-ten"><strong>Đề kiểm tra theo chương</strong><span>Hệ thống hoá kiến thức và rèn kỹ năng theo từng chương.</span></span><span class="tc-dem">0 đề</span><span class="trang-thai sap-co">Sắp cập nhật</span></a></li>
+<li><a class="tc-hang" href="#hop-3"><span class="tc-so">3</span><span class="tc-ten"><strong>Đề khảo sát học kỳ</strong><span>Đánh giá năng lực theo ma trận khảo sát của trường.</span></span><span class="tc-dem">0 đề</span><span class="trang-thai sap-co">Sắp cập nhật</span></a></li>
+<li><a class="tc-hang" href="#hop-4"><span class="tc-so">4</span><span class="tc-ten"><strong>Thử sức trước kỳ thi tốt nghiệp</strong><span>Đề ôn cuối năm, làm quen cấu trúc và áp lực phòng thi.</span></span><span class="tc-dem">2 đề</span><span class="trang-thai san-sang">Đang mở</span></a></li>
+<li><a class="tc-hang" href="#hop-5"><span class="tc-so">5</span><span class="tc-ten"><strong>Chuyên đề TSA/HSA</strong><span>Luyện tư duy định lượng cho kỳ thi đánh giá năng lực.</span></span><span class="tc-dem">0 đề</span><span class="trang-thai sap-co">Sắp cập nhật</span></a></li>
+</ol></nav>
+<div class="danh-sach">
+<section class="hop" id="hop-1" aria-label="Đề luyện tập theo bài học"><div class="hop-dau"><span class="hop-so">1</span><div><h2>Đề luyện tập theo bài học</h2><p>Củng cố kiến thức ngay sau mỗi bài học.</p></div><div class="hop-meta"><span class="tc-dem">0 đề</span><span class="trang-thai sap-co">Sắp cập nhật</span></div></div>
 <p class="sap">Sắp cập nhật</p>
 </section>
-<section class="hop" aria-label="Đề kiểm tra theo chương"><div class="hop-dau"><span class="hop-so">2</span><div><h2>Đề kiểm tra theo chương</h2><p>Hệ thống hoá kiến thức và rèn kỹ năng theo từng chương.</p></div></div>
+<section class="hop" id="hop-2" aria-label="Đề kiểm tra theo chương"><div class="hop-dau"><span class="hop-so">2</span><div><h2>Đề kiểm tra theo chương</h2><p>Hệ thống hoá kiến thức và rèn kỹ năng theo từng chương.</p></div><div class="hop-meta"><span class="tc-dem">0 đề</span><span class="trang-thai sap-co">Sắp cập nhật</span></div></div>
 <p class="sap">Sắp cập nhật</p>
 </section>
-<section class="hop" aria-label="Đề khảo sát học kỳ"><div class="hop-dau"><span class="hop-so">3</span><div><h2>Đề khảo sát học kỳ</h2><p>Đánh giá năng lực theo ma trận khảo sát của trường.</p></div></div>
+<section class="hop" id="hop-3" aria-label="Đề khảo sát học kỳ"><div class="hop-dau"><span class="hop-so">3</span><div><h2>Đề khảo sát học kỳ</h2><p>Đánh giá năng lực theo ma trận khảo sát của trường.</p></div><div class="hop-meta"><span class="tc-dem">0 đề</span><span class="trang-thai sap-co">Sắp cập nhật</span></div></div>
 <p class="sap">Sắp cập nhật</p>
 </section>
-<section class="hop" aria-label="Thử sức trước kỳ thi tốt nghiệp"><div class="hop-dau"><span class="hop-so">4</span><div><h2>Thử sức trước kỳ thi tốt nghiệp</h2><p>Đề ôn cuối năm, làm quen cấu trúc và áp lực phòng thi.</p></div></div>
+<section class="hop" id="hop-4" aria-label="Thử sức trước kỳ thi tốt nghiệp"><div class="hop-dau"><span class="hop-so">4</span><div><h2>Thử sức trước kỳ thi tốt nghiệp</h2><p>Đề ôn cuối năm, làm quen cấu trúc và áp lực phòng thi.</p></div><div class="hop-meta"><span class="tc-dem">2 đề</span><span class="trang-thai san-sang">Đang mở</span></div></div>
 <div class="bai"><span class="so">1</span><div class="ten"><strong>ĐỀ SỐ 1</strong><span>Ôn cuối năm · Kỳ thi 2027 · 22 câu · 90 phút</span></div><div class="nut"><a class="n bai-giang" href="de-01-bai-giang.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18V5.5M20 18H6.5"/></svg> Bài giảng</a><a class="n luyen-tap" href="de-01-luyen-tap.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg> Luyện tập</a><a class="n lam-bai" href="de-01-lam-bai.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 11l2 2 4-4"/></svg> Làm bài</a><a class="n trinh-chieu" href="de-01-trinh-chieu.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg> Trình chiếu</a></div></div>
 <div class="bai"><span class="so">2</span><div class="ten"><strong>ĐỀ SỐ 21</strong><span>Ôn cuối năm · Kỳ thi 2026 · 22 câu · 90 phút</span></div><div class="nut"><a class="n bai-giang" href="de-21-bai-giang.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18V5.5M20 18H6.5"/></svg> Bài giảng</a><a class="n luyen-tap" href="de-21-luyen-tap.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg> Luyện tập</a><a class="n lam-bai" href="de-21-lam-bai.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 11l2 2 4-4"/></svg> Làm bài</a><a class="n trinh-chieu" href="de-21-trinh-chieu.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg> Trình chiếu</a></div></div>
 </section>
-<section class="hop" aria-label="Chuyên đề TSA/HSA"><div class="hop-dau"><span class="hop-so">5</span><div><h2>Chuyên đề TSA/HSA</h2><p>Luyện tư duy định lượng cho kỳ thi đánh giá năng lực.</p></div></div>
+<section class="hop" id="hop-5" aria-label="Chuyên đề TSA/HSA"><div class="hop-dau"><span class="hop-so">5</span><div><h2>Chuyên đề TSA/HSA</h2><p>Luyện tư duy định lượng cho kỳ thi đánh giá năng lực.</p></div><div class="hop-meta"><span class="tc-dem">0 đề</span><span class="trang-thai sap-co">Sắp cập nhật</span></div></div>
 <p class="sap">Sắp cập nhật</p>
 </section>
+</div>
 <p id="khong" hidden>Không có đề nào khớp.</p>
 </main>
 <footer class="chan">Học chắc từng câu — luyện đều mỗi ngày.</footer>
