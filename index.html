@@ -31,14 +31,14 @@ body::before{
 .dau{position:relative;overflow:hidden;padding:34px 0 30px}
 .dau::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--do-sam),var(--lua) 52%,#FFB35C)}
 .dau::after{content:"";position:absolute;width:360px;height:360px;right:-150px;top:-230px;border:1px solid rgba(255,122,26,.22);border-radius:50%;box-shadow:0 0 0 42px rgba(255,122,26,.045),0 0 0 92px rgba(255,122,26,.03)}
-.dau .khung{display:flex;align-items:flex-start;gap:24px}
-.dau .tieu{flex:1;min-width:0;max-width:760px}
+.dau .khung{display:block;text-align:center}
+.dau .tieu{min-width:0;max-width:100%;margin:0 auto;text-align:center}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;color:var(--lua-dam);font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
 .eyebrow::before{content:"";width:28px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--lua),#FFB35C)}
-.dau h1{margin:0;color:var(--nau);font-size:clamp(2rem,4.6vw,3.35rem);line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+.dau h1{margin:0;color:var(--nau);font-size:clamp(.92rem,4.35vw,3.05rem);line-height:1.12;letter-spacing:-.04em;white-space:nowrap;text-align:center}
 .dau .phu{margin:12px 0 0;color:var(--chu-nhat);font-size:clamp(1rem,2vw,1.13rem)}
 .dau .phu:empty{display:none}
-.tom-tat{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tom-tat{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
 .tom-tat span{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid rgba(217,72,15,.16);border-radius:999px;background:rgba(255,255,255,.72);color:#7C3A22;font-size:.88rem;font-weight:700;box-shadow:0 4px 14px rgba(122,45,18,.05);backdrop-filter:blur(8px)}
 .tom-tat b{color:var(--lua-dam)}
 .thuong-hieu{
@@ -91,8 +91,7 @@ main.khung{padding-bottom:56px}
 }
 @media(max-width:680px){
   .khung{padding:0 14px}.dau{padding:28px 0 24px}.dau .khung{display:block}
-  .thuong-hieu{position:absolute;top:0;right:14px;max-width:62vw;font-size:.82rem;padding:.48em .78em}
-  .dau .tieu{padding-top:42px}.dau h1{font-size:2.05rem}.tom-tat{margin-top:16px}
+  .dau .tieu{padding-top:0}.tom-tat{margin-top:16px}
   .bai{grid-template-columns:46px 1fr;gap:14px;padding:17px 16px 17px 19px;border-radius:20px}
   .so{width:44px;height:44px;border-radius:14px}.nut{grid-template-columns:1fr 1fr;gap:8px}.n{min-height:48px}
   body::before{display:none}
@@ -104,16 +103,15 @@ main.khung{padding-bottom:56px}
 <body>
 <header class="dau"><div class="khung">
   <div class="tieu">
-    <p class="eyebrow">Thử sức trước kỳ thi tốt nghiệp</p>
+    <p class="eyebrow">Luyện đề tốt nghiệp</p>
     <h1>TOÁN THẦY ĐỘ - THPT BẮC ĐÔNG QUAN</h1>
-    <p class="phu">Ôn cuối năm · Đề số 1 và Đề số 21</p>
+    <p class="phu">Thử sức trước kỳ thi tốt nghiệp · Ôn cuối năm · Đề số 1 và Đề số 21</p>
     <div class="tom-tat" aria-label="Thông tin trang">
       <span><b>2</b> đề ôn tập</span>
       <span>Bài giảng · Luyện tập</span>
       <span>Làm bài · Trình chiếu</span>
     </div>
   </div>
-  <span class="thuong-hieu">Trần Thế Độ – THPT Bắc Đông Quan</span>
 </div></header>
 <main class="khung">
 <div class="tim" hidden><input type="search" placeholder="Tìm đề theo tên…" aria-label="Tìm đề"></div>
@@ -122,7 +120,7 @@ main.khung{padding-bottom:56px}
 <p id="khong" hidden>Không có đề nào khớp.</p>
 </main>
 <footer class="chan">Học chắc từng câu — luyện đều mỗi ngày.</footer>
-<script id="du-lieu" type="application/json">{"tieu_de": "TOÁN THẦY ĐỘ - THPT BẮC ĐÔNG QUAN", "phu_de": "Ôn cuối năm · Đề số 1 và Đề số 21", "chan_trang": "Trần Thế Độ – THPT Bắc Đông Quan", "mau": "#D9480F", "de": [{"ma": "de-01", "ten": "ĐỀ SỐ 1", "ban": ["bai-giang", "luyen-tap", "lam-bai", "trinh-chieu"], "mo_ta": "Ôn cuối năm · Kỳ thi 2027", "so_cau": 22, "thoi_gian": 90}, {"ma": "de-21", "ten": "ĐỀ SỐ 21", "ban": ["bai-giang", "luyen-tap", "lam-bai", "trinh-chieu"], "mo_ta": "Ôn cuối năm · Kỳ thi 2026", "so_cau": 22, "thoi_gian": 90}], "eyebrow": "Thử sức trước kỳ thi tốt nghiệp"}</script>
+<script id="du-lieu" type="application/json">{"tieu_de": "TOÁN THẦY ĐỘ - THPT BẮC ĐÔNG QUAN", "phu_de": "Thử sức trước kỳ thi tốt nghiệp · Ôn cuối năm · Đề số 1 và Đề số 21", "chan_trang": "Trần Thế Độ – THPT Bắc Đông Quan", "mau": "#D9480F", "de": [{"ma": "de-01", "ten": "ĐỀ SỐ 1", "ban": ["bai-giang", "luyen-tap", "lam-bai", "trinh-chieu"], "mo_ta": "Ôn cuối năm · Kỳ thi 2027", "so_cau": 22, "thoi_gian": 90}, {"ma": "de-21", "ten": "ĐỀ SỐ 21", "ban": ["bai-giang", "luyen-tap", "lam-bai", "trinh-chieu"], "mo_ta": "Ôn cuối năm · Kỳ thi 2026", "so_cau": 22, "thoi_gian": 90}], "eyebrow": "Luyện đề tốt nghiệp"}</script>
 <script>
 (function(){
   var b=[].slice.call(document.querySelectorAll('.bai')),t=document.querySelector('.tim');
