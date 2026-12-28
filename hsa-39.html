@@ -1072,4 +1072,15 @@ function submit(auto){if(submitted||(!started&&!auto)){if(!started)alert('Hãy b
  r.innerHTML='<b>Kết quả: '+score+'/50 câu đúng</b> (thang điểm 50 theo cấu trúc công bố; điểm từng câu không suy diễn). Xem lời giải chi tiết dưới mỗi câu.';
  r.scrollIntoView({behavior:'smooth'});refresh()}
 document.addEventListener('input',e=>{if(!started&&e.target.classList.contains('fillin'))e.target.value='';refresh()});
-</script></body></html>
+</script><style>/* nut-dung-sai-ngang-20261228 */
+.ds-row{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:space-between;align-items:center!important;gap:14px}
+.ds-row>*{min-width:0}
+.ds-row>.y,.ds-row>span:first-child{flex:1 1 auto}
+.ds-nut,.nut2,.tfbtns,.ds-row>span:last-child:has(>.ds-b){display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:6px;flex:0 0 auto!important;margin-left:auto;align-items:center;white-space:nowrap}
+.ds-b,.ds-nut button,.nut2 button{width:72px!important;min-width:72px!important;height:38px!important;padding:0!important;margin:0!important;display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap;box-sizing:border-box;font-size:.95rem}
+.ds>.y{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:space-between;align-items:center;gap:14px}
+.ds>.y>span:first-child{flex:1 1 auto;min-width:0}
+.tfrow{flex-wrap:nowrap!important;align-items:center!important}
+.tfbtns label{margin:0 0 0 10px!important;white-space:nowrap}
+@media(max-width:640px){.ds-row,.ds>.y{gap:8px}.ds-b,.ds-nut button,.nut2 button{width:60px!important;min-width:60px!important;height:36px!important;font-size:.9rem}}
+</style></body></html>
