@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.youtube.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; connect-src 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com; media-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="tao-boi" content="video-tuong-tac">
 <title>Bài 11. Nguyên hàm</title>
@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://i.ytimg.com/vi/7Vm0QaxF_YM/hqdefault.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
 <style>:root{--bang:#10302f;--bang2:#1a4442;--phan:#ffd24a;--muc:#D9480F;--nen:#f2f5f4;--chu:#15272a;--mo:#566a6d;--vien:#d5dfdd;--dung:#13754a;--nendung:#e4f4ec;--sai:#b83a22;--nensai:#fcebe7}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{color-scheme:light;-webkit-text-size-adjust:100%}
@@ -149,7 +149,7 @@ button:disabled{cursor:default}.o-dung{border-color:var(--dung)!important;backgr
 <section id="v-kq" class="khung" hidden></section>
 </main>
 <div class="phu-lop" id="hop" hidden></div><div id="bao" role="status"></div><div id="in"></div>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
 <script>'use strict';
 const GOC='<!DOCTYPE html>\n'+document.documentElement.outerHTML; // giữ bản gốc để chế độ giáo viên xuất file
 const B=JSON.parse(document.getElementById('bai').textContent);
@@ -166,8 +166,8 @@ const so=x=>(Math.round(x*100)/100).toLocaleString('vi-VN');
 function bao(s){const b=$('bao');(document.fullscreenElement||document.body).appendChild(b);b.textContent=s;b.classList.add('hien');clearTimeout(bao.t);bao.t=setTimeout(()=>b.classList.remove('hien'),3800)}
 /* ---------- lưu bài ---------- */
 const moi=()=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),lan:1,hs:{},tram:{},tap:{},nop:0,xem:{},xa:0,cuoi:0,hieu:'',thacmac:'',gui:0});
-let S=moi();try{S=Object.assign(S,JSON.parse(localStorage.getItem(KHOA)||'{}'))}catch(e){}
-const luu=()=>{try{localStorage.setItem(KHOA,JSON.stringify(S))}catch(e){}};
+let S=moi();try{S=Object.assign(S,JSON.parse(localStorage.getItem(KHOA)||'{}'))}catch(e){}try{const hs=JSON.parse(sessionStorage.getItem(KHOA+':hs')||'null');if(hs)S.hs=hs;else if(S.hs&&S.hs.ten)sessionStorage.setItem(KHOA+':hs',JSON.stringify(S.hs))}catch(e){}
+const luu=()=>{try{const o=Object.assign({},S);delete o.hs;localStorage.setItem(KHOA,JSON.stringify(o));sessionStorage.setItem(KHOA+':hs',JSON.stringify(S.hs||{}))}catch(e){}};luu();
 /* ---------- câu hỏi: dùng chung cho trạm và luyện tập ---------- */
 const TEN={chon:'Chọn một đáp án',dungsai:'Đúng hay sai',ngan:'Trả lời ngắn',ghep:'Ghép đôi'};
 function soTu(s){s=String(s).trim().replace(/[−–]/g,'-').replace(/\s+/g,'').replace(/,/g,'.');let m=/^([+-]?\d*\.?\d+)(?:\/([+-]?\d*\.?\d+))?$/.exec(s);return m?(m[2]!==undefined?m[1]/m[2]:+m[1]):NaN}
@@ -195,7 +195,7 @@ function veCau(q,a,doi,hien){ // hien: đã chấm, tô đúng sai
 /* ---------- video ---------- */
 let P=null,san=false,dai=B.dai||600,truoc=0,lucTruoc=0,dangHoi=null,tam=null;
 const xongT=c=>S.tram[c.id]?.xong,choT=()=>T.find(c=>!xongT(c));
-function loiVideo(s){const e=$('yt-loi');e.hidden=false;e.innerHTML=`<p>${s}</p><p><a href="https://youtu.be/${B.video}" target="_blank" rel="noopener">Mở video trên YouTube</a></p>`}
+function loiVideo(s){const e=$('yt-loi');e.hidden=false;e.innerHTML=`<p>${s}</p><p><a href="https://youtu.be/${B.video}" target="_blank" rel="noopener noreferrer">Mở video trên YouTube</a></p>`}
 window.onYouTubeIframeAPIReady=()=>{P=new YT.Player('yt',{videoId:B.video,playerVars:{playsinline:1,rel:0,fs:0,start:Math.floor(S.cuoi)||0},events:{
   onReady:()=>{san=true;clearTimeout(cho);$('yt-loi').hidden=true;const d=P.getDuration();if(d>30){dai=d;veTruc()}truoc=S.cuoi;veTT()},
   onError:e=>loiVideo([101,150,153].includes(e.data)?'Chủ video không cho phát ở trang khác, hoặc trang đang mở trực tiếp từ máy. Hãy mở bằng link web.':'Không phát được video này.'),
@@ -323,7 +323,7 @@ function veGV(){$('gv').hidden=false;const doc=s=>{const p=s.split(':').map(Numb
 function tai(s,n){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain'}));a.download=n;a.click()}
 /* ---------- khởi động ---------- */
 function veHet(){veTen();veDS();veNho();veTab()}
-$('nhan').textContent=B.nhan||'';$('tieude').textContent=B.tieu_de;$('nguon').innerHTML=`Video: <a href="https://youtu.be/${B.video}" target="_blank" rel="noopener">${thoat(B.ten_video||B.tieu_de)}</a>${B.kenh?', kênh '+thoat(B.kenh):''}.${B.giao_vien?' Câu hỏi: '+thoat(B.giao_vien)+'.':''}`;
+$('nhan').textContent=B.nhan||'';$('tieude').textContent=B.tieu_de;$('nguon').innerHTML=`Video: <a href="https://youtu.be/${B.video}" target="_blank" rel="noopener noreferrer">${thoat(B.ten_video||B.tieu_de)}</a>${B.kenh?', kênh '+thoat(B.kenh):''}.${B.giao_vien?' Câu hỏi: '+thoat(B.giao_vien)+'.':''}`;
 veHet();if(GV)veGV();
 </script>
 </body>

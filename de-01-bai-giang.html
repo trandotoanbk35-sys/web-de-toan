@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.youtube.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; connect-src 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com; media-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FFF7ED">
 <title>ĐỀ SỐ 1 - Bài giảng | TOÁN THẦY ĐỘ - THPT BẮC ĐÔNG QUAN</title>
@@ -623,8 +623,9 @@ Diện tích phần tô đậm là $\int_{-2}^{3}\left|(x+2)(x-1)(x-3)\right|\ma
 var D=JSON.parse(document.getElementById('du-lieu').textContent),than=document.getElementById('than'),cc=document.getElementById('cong-cu');
 var CAU=[].slice.call(document.querySelectorAll('.cau'));
 var KHOA='de-toan:'+location.pathname+':'+D.ma+':'+D.ban;
-function doc(){try{return JSON.parse(localStorage.getItem(KHOA)||'null')}catch(e){return null}}
-function ghi(o){try{localStorage.setItem(KHOA,JSON.stringify(o))}catch(e){}}
+var KHO=D.ban==='lam-bai'?sessionStorage:localStorage;if(D.ban==='lam-bai'){try{localStorage.removeItem(KHOA)}catch(e){}}
+function doc(){try{return JSON.parse(KHO.getItem(KHOA)||'null')}catch(e){return null}}
+function ghi(o){try{KHO.setItem(KHOA,JSON.stringify(o))}catch(e){}}
 function tao(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function nut(x,f,cha,c){var b=tao('button',c,x);b.type='button';b.addEventListener('click',f);(cha||cc).append(b);return b}
 function so(v){return String(v).replace(/\s/g,'').replace('−','-').replace(',','.')}
@@ -693,7 +694,7 @@ function nutSo(c){return than.querySelector('.bangso [data-c="'+c.dataset.n+'"]'
 function luyenTap(){
   var st=doc()||{i:0,v:{},x:{}},bs=bangSo(function(c){den(CAU.indexOf(c))}),dem=tao('span');
   than.prepend(bs);cc.append(dem);
-  nut('Làm lại',function(){try{localStorage.removeItem(KHOA)}catch(e){}location.reload()});
+  nut('Làm lại',function(){try{KHO.removeItem(KHOA)}catch(e){}location.reload()});
   document.querySelectorAll('.phan').forEach(function(h){h.hidden=true});
   var d=tao('div','dieu');nut('← Câu trước',function(){den(i-1)},d,'nutto');nut('Câu sau →',function(){den(i+1)},d,'nutto');than.append(d);
   CAU.forEach(function(c){dat(c,st.v[c.dataset.n]);if(st.x[c.dataset.n]){c.dataset.xong=st.x[c.dataset.n];to(c,true);moLG(c,true);var n=c.querySelector('input');if(n)n.readOnly=true}});

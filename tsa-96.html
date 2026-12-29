@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8">
+<html lang="vi"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.youtube.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; connect-src 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com; media-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ĐỀ TSA SỐ 96 - Làm bài | TOÁN THẦY ĐỘ - THPT BẮC ĐÔNG QUAN</title>
 <style>
@@ -194,9 +194,9 @@ math{font-size:1.02em}
 <div class="band-teal">Luyện tập TSA – Đề số 96&nbsp; |&nbsp; Thời gian làm bài 60 phút</div>
 </div>
 <div class="identity">
-<label>Họ tên: <input type="text" id="inp-name" autocomplete="name"></label>
-<label>Lớp: <input type="text" id="inp-class"></label>
-<label>Số báo danh: <input type="text" id="inp-sbd"></label>
+<label>Họ tên: <input type="text" id="inp-name" autocomplete="name" maxlength="80"></label>
+<label>Lớp: <input type="text" id="inp-class" autocomplete="off" maxlength="20"></label>
+<label>Số báo danh: <input type="text" id="inp-sbd" autocomplete="off" maxlength="20"></label>
 </div>
 <div class="startpanel" id="startpanel">
 <p>Nhập <b>họ tên</b> và <b>số báo danh</b> ở dòng trên, bấm <b>Bắt đầu làm bài</b> để đồng hồ 60 phút chạy. Hết giờ bài tự nộp. Đáp án và lời giải chỉ hiện sau khi nộp.</p>
@@ -818,7 +818,7 @@ function submit(auto){if(submitted||!started)return;
   lop=$('inp-class').value.trim();
  $('result').innerHTML='<h2>KẾT QUẢ: '+score+'/40 câu ('
   +(score*2.5).toFixed(1).replace('.',',')+'%)</h2>'
-  +'<p class="who-line">'+name+(lop?' — Lớp '+lop:'')+' — SBD '+sbd
+  +'<p class="who-line">'+(name+(lop?' — Lớp '+lop:'')+' — SBD '+sbd).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
   +' — Thời gian làm bài: '+fmtClock(used)+'</p>'
   +'<div class="tablewrap"><table class="ans"><tr>'
   +'<th>Câu</th><th>Đáp án</th><th>Câu</th><th>Đáp án</th>'
