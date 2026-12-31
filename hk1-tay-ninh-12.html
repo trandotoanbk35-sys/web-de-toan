@@ -76,7 +76,7 @@ const D=JSON.parse(document.getElementById('du-lieu').textContent);
 let daNop=false, conLai=D.minutes*60, dongHo=null;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 function fmtDiem(x){return x.toFixed(2).replace('.',',').replace(/0+$/,'').replace(/,$/,'')||'0'}
-function hienKetQua(el,ok,html){el.className='ketqua hien '+(ok===null?'mau':ok?'ok':'no');el.innerHTML=html.replace(/<(?!\/?b>)/g,'&lt;');if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]);}
+function hienKetQua(el,ok,html){el.className='ketqua hien '+(ok===null?'mau':ok?'ok':'no');el.innerHTML=html.replace(/<(?!\/?(b|p|i)>|br>)/g,'&lt;');if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]);}
 function chamTN(i){
   const q=D.q[i], sel=document.querySelector('input[name=q'+i+']:checked');
   const labels=$$('#cau'+i+' .pa label');
